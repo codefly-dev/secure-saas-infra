@@ -252,9 +252,9 @@ test("runtime provenance schemas reject authority and architecture mutations", (
     architecture: "amd64",
     artifacts: {
       go: {
-        file: "go1.26.5.linux-amd64.tar.gz",
+        file: "go1.27.5.linux-amd64.tar.gz",
         sha256:
-          "5c2c3b16caefa1d968a94c1daca04a7ca301a496d9b086e17ad77bb81393f053",
+          "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91",
         verification: "authenticated-host-kit-pinned-sha256",
       },
       node: {
@@ -291,7 +291,7 @@ test("runtime provenance schemas reject authority and architecture mutations", (
       value.authority = "ambient-root";
     },
     (value: any) => {
-      value.artifacts.go.file = "go1.26.5.linux-arm64.tar.gz";
+      value.artifacts.go.file = "go1.27.5.linux-arm64.tar.gz";
     },
     (value: any) => {
       value.artifacts.awsCli.signingKeyFingerprint = "A".repeat(40);

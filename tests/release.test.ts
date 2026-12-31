@@ -10,8 +10,53 @@ import {
 } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
+
+test("every bootstrap workflow selects and verifies the reviewed Go toolchain", () => {
+  const version = JSON.parse(
+    readFileSync("security/bootstrap-host-toolchain.json", "utf8"),
+  ).go.version;
+  assert.ok(
+    readFileSync(".tool-versions", "utf8")
+      .split("\n")
+      .includes(`golang ${version}`),
+  );
+  for (const name of ["infra-ci", "release", "review-promotion"]) {
+    const workflow = parseYaml(
+      readFileSync(`.github/workflows/${name}.yml`, "utf8"),
+    );
+    let selections = 0;
+    for (const job of Object.values(workflow.jobs) as {
+      steps?: { uses?: string; with?: Record<string, string>; run?: string }[];
+    }[]) {
+      const steps = job.steps ?? [];
+      const setup = steps.filter((step) =>
+        step.uses?.startsWith("actions/setup-go@"),
+      );
+      if (setup.length === 0) continue;
+      selections += setup.length;
+      for (const step of setup)
+        assert.equal(step.with?.["go-version"], version, name);
+      const checks = steps
+        .flatMap((step) => (step.run ?? "").split("\n"))
+        .filter((line) => line.includes("$(go version"));
+      assert.equal(checks.length, 1, name);
+      assert.ok(checks[0].endsWith(`= "go${version}"`), name);
+    }
+    assert.ok(selections > 0, name);
+  }
+});
+
+test("debug resolves optional color support inside the locked dependency tree", () => {
+  // A parent checkout can otherwise supply this optional peer and make the
+  // isolated seed test loader reject the import before any tests run.
+  const fromDebug = createRequire(require.resolve("debug"));
+  const dependency = fromDebug.resolve("supports-color");
+  const relative = path.relative(path.resolve("node_modules"), dependency);
+  assert.ok(!relative.startsWith("..") && !path.isAbsolute(relative), relative);
+});
 
 test("management-seed source closure rejects ungoverned and dynamic local imports", () => {
   const fixture = mkdtempSync(path.join(tmpdir(), "seed-source-closure-"));
@@ -140,7 +185,6 @@ test("release workflow uses the exact SLSA Level 3 tag exception", () => {
   assert.match(body, /verify-review-promotion\.mjs --release/);
   assert.match(body, /release:manifest -- --source-release/);
   assert.doesNotMatch(body, /artifacts\/local-gate-evidence\.json/);
-  assert.match(body, /go-version: "1\.26\.5"/);
   assert.match(body, /\.\/scripts\/package-bootstrap-host-kit/);
   assert.match(
     body,

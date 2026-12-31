@@ -210,7 +210,7 @@ and installed on the dedicated native-Linux host.
 
    ```sh
    sudo "/var/lib/deus-bootstrap/stage0/${RELEASE_TAG}/scripts/install-bootstrap-runtime" \
-     --go-archive /trusted-downloads/go1.26.5.linux-<arch>.tar.gz \
+     --go-archive /trusted-downloads/go1.27.5.linux-<arch>.tar.gz \
      --node-archive /trusted-downloads/node-v24.18.0-linux-<arch>.tar.xz \
      --pulumi-archive /trusted-downloads/pulumi-v3.253.0-linux-<arch>.tar.gz \
      --aws-archive /trusted-downloads/awscli-exe-linux-<arch>-2.36.2.zip \

@@ -86,8 +86,8 @@ done
 case "$(/usr/bin/uname -m)" in
   x86_64)
     architecture=amd64
-    go_file=go1.26.5.linux-amd64.tar.gz
-    go_sha=5c2c3b16caefa1d968a94c1daca04a7ca301a496d9b086e17ad77bb81393f053
+    go_file=go1.27.5.linux-amd64.tar.gz
+    go_sha=174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
     node_file=node-v24.18.0-linux-x64.tar.xz
     node_sha=55aa7153f9d88f28d765fcdad5ae6945b5c0f98a36881703817e4c450fa76742
     pulumi_file=pulumi-v3.253.0-linux-x64.tar.gz
@@ -96,8 +96,8 @@ case "$(/usr/bin/uname -m)" in
     ;;
   aarch64|arm64)
     architecture=arm64
-    go_file=go1.26.5.linux-arm64.tar.gz
-    go_sha=fe4789e92b1f33358680864bbe8704289e7bb5fc207d80623c308935bd696d49
+    go_file=go1.27.5.linux-arm64.tar.gz
+    go_sha=6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb
     node_file=node-v24.18.0-linux-arm64.tar.xz
     node_sha=58c9520501f6ae2b52d5b210444e24b9d0c029a58c5011b797bc1fe7105886f6
     pulumi_file=pulumi-v3.253.0-linux-arm64.tar.gz
