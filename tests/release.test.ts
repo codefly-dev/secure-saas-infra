@@ -10,6 +10,7 @@ import {
 } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 
@@ -46,6 +47,15 @@ test("every bootstrap workflow selects and verifies the reviewed Go toolchain", 
     }
     assert.ok(selections > 0, name);
   }
+});
+
+test("debug resolves optional color support inside the locked dependency tree", () => {
+  // A parent checkout can otherwise supply this optional peer and make the
+  // isolated seed test loader reject the import before any tests run.
+  const fromDebug = createRequire(require.resolve("debug"));
+  const dependency = fromDebug.resolve("supports-color");
+  const relative = path.relative(path.resolve("node_modules"), dependency);
+  assert.ok(!relative.startsWith("..") && !path.isAbsolute(relative), relative);
 });
 
 test("management-seed source closure rejects ungoverned and dynamic local imports", () => {
