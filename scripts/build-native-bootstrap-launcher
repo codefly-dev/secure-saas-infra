@@ -77,9 +77,9 @@ go_directory=${go_binary%/*}
 go_version=$(/usr/bin/env -i HOME=/nonexistent PATH="$go_directory:/usr/bin:/bin" \
   GOTOOLCHAIN=local GOENV=off "$go_binary" version)
 case "$go_version" in
-  "go version go1.26.5 "*) ;;
+  "go version go1.27.5 "*) ;;
   *)
-    echo "build-native-bootstrap-launcher: trusted Go must be exactly 1.26.5" >&2
+    echo "build-native-bootstrap-launcher: trusted Go must be exactly 1.27.5" >&2
     exit 64
     ;;
 esac

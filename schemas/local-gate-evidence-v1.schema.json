@@ -37,7 +37,7 @@
           "properties": {
             "node": { "const": "v24.18.0" },
             "npm": { "const": "11.16.0" },
-            "go": { "const": "go1.26.5" },
+            "go": { "const": "go1.27.5" },
             "pulumi": { "const": "v3.253.0" }
           }
         }

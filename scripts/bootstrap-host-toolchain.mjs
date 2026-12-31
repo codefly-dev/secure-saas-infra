@@ -2,14 +2,14 @@ const SHA256 = /^[a-f0-9]{64}$/;
 
 const expectedArchives = Object.freeze({
   go: {
-    version: "1.26.5",
+    version: "1.27.5",
     amd64: [
-      "go1.26.5.linux-amd64.tar.gz",
-      "5c2c3b16caefa1d968a94c1daca04a7ca301a496d9b086e17ad77bb81393f053",
+      "go1.27.5.linux-amd64.tar.gz",
+      "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91",
     ],
     arm64: [
-      "go1.26.5.linux-arm64.tar.gz",
-      "fe4789e92b1f33358680864bbe8704289e7bb5fc207d80623c308935bd696d49",
+      "go1.27.5.linux-arm64.tar.gz",
+      "6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb",
     ],
   },
   node: {
